@@ -134,6 +134,10 @@ public class NameSorter {
      */
     public static void swap(String[] names, int i, int j) {
         // TODO: vaihda names[i] ja names[j] keskenään.
+        String nimi = names[i];
+        names[i] = names[j];
+        names[j] = nimi;
+
     }
 
     /**
@@ -152,9 +156,15 @@ public class NameSorter {
     public static int findMinIndex(String[] names, int from) {
         // TODO: palauta pienimmän nimen indeksi väliltä from ... loppuun.
         // Käytä compare-metodia. Jos useampi nimi on yhtä pieni, palauta ensimmäinen.
-        return from;
-    }
-
+       int pienin = from;
+       for(int i = from; i < names.length; i++){
+        if (compare(names[i], names[pienin]) < 0){
+            pienin = i;
+            }
+        }   
+        return pienin;
+    }  
+    
     /**
      * Järjestää taulukon valintalajittelulla.
      *
@@ -171,6 +181,10 @@ public class NameSorter {
         // TODO: järjestä taulukko valintalajittelulla.
         // Etsi jakson pienin findMinIndex-metodilla ja vaihda se jakson alkuun
         // swap-metodilla. Jakso alkaa indeksistä 0 ja lyhenee joka kierroksella.
+        for(int i = 0; i < names.length; i++){
+            int pieninIndeksi = findMinIndex(names, i);
+            swap(names, i, pieninIndeksi);
+        }
     }
 
     /**
