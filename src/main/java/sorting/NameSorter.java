@@ -210,6 +210,13 @@ public class NameSorter {
         // Pidä poimittu nimi muuttujassa. Siirrä suuremmat nimet yhden paikan
         // oikealle ja kirjoita poimittu nimi vapaaseen paikkaan.
         // Älä jätä taulukkoon null-arvoa, äläkä siirrä kohdan index jälkeisiä nimiä.
+        String key = names[index];
+        int gap = index;
+        while(gap > 0 && compare(names[gap -1], key)> 0) {
+            names[gap] = names[gap -1];
+            gap--;
+        }
+        names[gap] = key;
     }
 
     /**
