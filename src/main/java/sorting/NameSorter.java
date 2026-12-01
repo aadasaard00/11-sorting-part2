@@ -233,5 +233,8 @@ public class NameSorter {
     public static void insertionSort(String[] names) {
         // TODO: järjestä taulukko lisäyslajittelulla.
         // Käy indeksit 1 ... loppuun ja kutsu jokaiselle insertionStep.
+        for (int index = 1; index < names.length; index++) {
+        insertionStep(names, index);
+         }
     }
 }
